@@ -40,13 +40,13 @@ conda activate rnasafm
 
 ## Data and Checkpoints
 
-Please download data and checkpoints file from [Google Drive]().
+Please download the data and checkpoint files from [Google Drive]().
 
 ## How to generate
 
 ```
 cd path/to/RNA-SAFM
-bash src/sample/sample_rbp.sh
+bash scripts/sample_rbp.sh
 ```
 
 Please use `./utils/construct_sample_records_for_selected_proteins/construct_sample_records_for_zero-shot_proteins.py` to construct input for sample.
