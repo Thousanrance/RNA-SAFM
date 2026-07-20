@@ -1,0 +1,15 @@
+_target_: src.models.rbpfm_module.RBPFMModule
+
+rnalm_name: RNAFM
+rna_tokenizer_path: /data0/xiaozhenran/project/pretrain_modules/rnafm
+denoiser: ${denoiser}
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+
+scheduler: null
+scheduler_frequency: 1
+compile: false

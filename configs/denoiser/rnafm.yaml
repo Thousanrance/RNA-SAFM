@@ -1,0 +1,12 @@
+_target_: src.models.denoisers.flow_matching_generator.RNALM
+
+rnalm_name: RNAFM
+rnalm_ckpt_path: ???
+pro_feat_dim: 640
+hidden_dim: 640
+use_film: False
+condition_dropout_prob: 0.1
+condition: True
+flow_matching_type: "discrete"
+adaptive: False
+

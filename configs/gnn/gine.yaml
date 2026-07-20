@@ -1,0 +1,16 @@
+_target_: src.models.components.gnn.NTGraphModule
+
+type: gine
+config:
+  hidden_dim: 256
+  num_layers: 4
+  dropout: 0.1
+  node_input_dim: 128
+  entity_input_dim: 2
+  edge_input_dim: 3
+  pos_dim: 3
+  edge_pos_dim: 3
+  edge_dist_dim: 1
+  use_pos: True
+  use_distance: True
+  graph_pooling: "mean_max"

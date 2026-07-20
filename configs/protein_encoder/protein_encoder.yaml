@@ -1,0 +1,12 @@
+_target_: src.models.encoders.protein_encoder.ProteinEncoder
+
+input_dim: 1280
+output_dim: 640
+hidden_dim: 1024
+num_layers: 1
+num_heads: 8
+ff_mult: 4
+dropout: 0.1
+mode: pro_cls_emb
+max_tokens: 1024
+token_stride: 1

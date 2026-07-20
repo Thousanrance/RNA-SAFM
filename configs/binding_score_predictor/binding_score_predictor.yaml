@@ -1,0 +1,6 @@
+_target_: src.models.heads.binding_score_predictor.BindingScorePredictor
+
+rna_input_dim: 640
+protein_input_dim: 640
+hidden_dim: 512
+dropout: 0.1

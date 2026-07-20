@@ -1,0 +1,23 @@
+_target_: src.models.rnalm_module.RNALMModule
+
+rnalm_name: RNAFM
+rnalm_path: ??? # specify path to pretrained RNAFM in experiment config
+rnalm_hidden_dim: 640
+protein_encoder: ${protein_encoder}
+struct_token_predictor: ${struct_token_predictor}
+binding_score_predictor: ${binding_score_predictor}
+num_struct_tokens: 64
+struct_token_pad: -1
+mlm_loss_weight: 1.0
+struct_loss_weight: 1.0
+mlm_probability: 0.15
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+
+scheduler: null
+scheduler_frequency: 1
+compile: false

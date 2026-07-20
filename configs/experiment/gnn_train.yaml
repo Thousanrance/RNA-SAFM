@@ -1,0 +1,71 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train_gnn.py experiment=gnn_train
+
+defaults:
+  - override /trainer: default
+  - override /data: ntg
+  - override /gnn: gine
+  - override /gnn_module: gnn
+  - override /callbacks: default
+
+seed: 42
+
+tags: ["gnn", "gine", "pretrain", "ntg", "binding", "base", "node_masking", "edge_masking", "coord_noise"]
+
+trainer:
+  max_epochs: 60
+
+data:
+  data_path: ${paths.data_dir}/processed/CoRPA/PRI30k/pretrain_gnn/ntg_dataset.pt
+  batch_size: 128
+  num_workers: 4
+  pin_memory: True
+  drop_last: False
+
+gnn:
+  type: gine
+  config:
+    hidden_dim: 640
+    num_layers: 4
+    dropout: 0.1
+    node_input_dim: 128
+    edge_input_dim: 3
+    pos_dim: 3
+    edge_pos_dim: 3
+    edge_dist_dim: 1
+    use_pos: True
+    use_distance: True
+    graph_pooling: "mean_max"
+
+gnn_module:
+  hidden_dim: 640
+  num_node_types: 128
+  num_base_types: 5
+  num_edge_types: 3
+  node_mask_ratio: 0.15
+  edge_mask_ratio: 0.15
+  coord_noise_std: 0.1
+  mnm_weight: 1.0
+  mem_weight: 1.0
+  npp_weight: 1.0
+  base_weight: 1.0
+  binding_weight: 1.0
+  base_class_weight: [1.1169516545818312, 0.8846629820379396, 0.8144618926542175, 1.183923470726012, 0.1]
+  binding_pos_weight: 4.9526
+  optimizer:
+    lr: 1.0e-4
+    weight_decay: 1.0e-4
+
+callbacks:
+  model_checkpoint:
+    monitor: "val/loss"
+    mode: "min"
+
+  early_stopping:
+    monitor: "val/loss"
+    mode: "min"
+    patience: 10
+
+optimized_metric: "val/loss"

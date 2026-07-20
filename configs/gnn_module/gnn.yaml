@@ -1,0 +1,27 @@
+_target_: src.models.gnn_module.NTGraphPretrainingLitModule
+
+encoder: ${gnn}
+hidden_dim: 256 # need to be the same as the gnn's hidden_dim 256
+num_node_types: 128
+num_base_types: 5
+num_edge_types: 3
+node_mask_ratio: 0.15
+edge_mask_ratio: 0.15
+coord_noise_std: 0.1
+mnm_weight: 1.0
+mem_weight: 1.0
+npp_weight: 1.0
+base_weight: 1.0
+binding_weight: 1.0
+base_class_weight: [1.0, 1.0, 1.0, 1.0, 0.1] # A, C, G, U, N
+binding_pos_weight: 3.0
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+
+scheduler: null
+scheduler_frequency: 1
+compile: false

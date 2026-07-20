@@ -1,0 +1,16 @@
+_target_: src.data.rbp_datamodule.RBPDataModule
+
+data_path: ??? # specify path to dataset in experiment config
+batch_size: 32
+num_workers: 4
+pin_memory: False
+pad_value: 0.0
+struct_token_pad_value: -1
+max_rna_len: null # null -> infer from each batch; int -> fixed base RNA length (without <cls>/<eos>)
+strip_N_in_rna: False
+binding_score_key: null # optional key name in each record for binding score target (also exported as soft_label)
+shuffle: True
+bucket_by_rna_length: False
+bucket_size_multiplier: 50
+drop_last: False
+sampler_seed: 42

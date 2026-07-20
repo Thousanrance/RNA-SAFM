@@ -1,0 +1,78 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train_rnalm.py experiment=rnalm_train
+
+defaults:
+  - override /trainer: default
+  - override /data: rbp
+  - override /protein_encoder: protein_encoder
+  - override /struct_token_predictor: struct_token_predictor
+  - override /binding_score_predictor: binding_score_predictor
+  - override /rnalm_module: rnalm
+  - override /trainer: default
+  - override /callbacks: default
+
+seed: 42
+
+tags: ['rnalm', 'fine-tune', 'num_struct_tokens=64', 'esm2_t33_650M_UR50D', 'binding_score_norm']
+
+trainer:
+  max_epochs: 100
+  accelerator: gpu
+  strategy: auto
+  devices: -1
+
+data:
+  data_path: path/to/PRI30k_dataset_with_struct_token_labels_with_norm_binding_score(esm2_t33_650M_UR50D).pt
+  batch_size: 128
+  num_workers: 4
+  pin_memory: True
+  binding_score_key: binding_score_norm
+  protein_emb_key: pro_avg_emb
+  shuffle: true
+
+protein_encoder:
+  input_dim: 1280
+  output_dim: 640
+  hidden_dim: 1024
+  num_heads: 8
+  num_layers: 1
+  mode: pro_cls_emb
+
+struct_token_predictor:
+  input_dim: 640
+  hidden_dim: 512
+  num_struct_tokens: 64
+  use_film: True
+  protein_input_dim: 640
+  dropout: 0.1
+
+binding_score_predictor:
+  rna_input_dim: 640
+  protein_input_dim: 640
+  hidden_dim: 512
+  dropout: 0.1
+
+rnalm_module:
+  rnalm_name: RNAFM
+  rnalm_path: /data0/xiaozhenran/project/pretrain_modules/rnafm
+  rnalm_hidden_dim: 640
+  num_struct_tokens: 64
+  struct_token_pad: -1
+  mlm_loss_weight: 1.0
+  struct_loss_weight: 1.0
+  mlm_probability: 0.15
+  struct_token_class_weight: [0.8404753647265105, 0.3896574748351806, 0.2988068333337924, 0.27078546771884227, 0.9970149357556677, 0.4766843941767442, 0.9490852249679207, 0.6998722211437155, 0.24723839806541792, 0.8573434709010516, 1.569321503709491, 0.6571788401165488, 0.4231089484784977, 0.30957484077851316, 0.767827344707779, 2.582189424882723, 1.7875046096659863, 0.3126615371259715, 1.5808500363354558, 0.3602916766919157, 1.1232111238789793, 0.44551153914634634, 0.9031770051777512, 3.1651878830103173, 0.5408393357322457, 0.4328645720674138, 0.6020021993808132, 1.260559192772433, 2.2789855567504786, 0.8436881595536935, 0.8615482381990349, 1.117016409012011, 1.770773184086928, 0.2949670498199766, 0.7373734053922608, 0.529494568194049, 0.7932293644055253, 0.20193373717866955, 0.6079762994664893, 2.569471178461659, 1.4685197386072777, 0.3014121593895426, 1.9271752933721162, 0.3366865543239677, 0.2424473206260385, 0.19558351865683318, 2.785672636843546, 0.8409269683320201, 1.9395512500780885, 0.8887231890812615, 0.5742888513091075, 0.38847922589852457, 0.4881048170029236, 0.30686541943446843, 1.2528532781961368, 0.4623833502281133, 1.7382327237169946, 0.23839500506401964, 2.275070291488452, 3.453451734341648, 0.5341107252324744, 1.2510324028553967, 0.9030348770296431, 1.7497161190866057]
+
+callbacks:
+  model_checkpoint:
+    monitor: "val/loss"
+    mode: "min"
+
+  early_stopping:
+    monitor: "val/loss"
+    mode: "min"
+    patience: 30
+
+optimized_metric: "val/loss"

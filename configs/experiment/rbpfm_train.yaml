@@ -1,0 +1,61 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train_rbpfm.py experiment=rbpfm_train
+
+defaults:
+  - override /trainer: default
+  - override /data: rbp
+  - override /denoiser: rnafm
+  - override /rbpfm_module: rbpfm
+  - override /callbacks: default
+
+seed: 42
+
+task_name: "rbpfm_train"
+
+tags: ['rbpfm', '2026-06-04_15-57-59_rnalm', 'train', 'num_struct_tokens=64', 'esm2_t33_650M_UR50D', 'binding_score_norm', 'denoiser:adaptive=True', 'data:strip_N_in_rna=True']
+
+trainer:
+  max_epochs: 100
+  accelerator: gpu
+  strategy: ddp_find_unused_parameters_true
+  devices: -1
+
+data:
+  data_path: path/to/PRI30k_dataset_with_struct_token_labels_with_norm_binding_score(esm2_t33_650M_UR50D).pt
+  batch_size: 128
+  num_workers: 4
+  pin_memory: True
+  strip_N_in_rna: True
+  binding_score_key: binding_score_norm
+  protein_emb_key: pro_avg_emb
+  shuffle: True
+  bucket_by_rna_length: False
+
+denoiser:
+  rnalm_name: RNAFM
+  rnalm_ckpt_path: /data0/xiaozhenran/project/RBP_RNADesign_StructLM/logs/rnalm_train/runs/2026-06-04_15-57-59/checkpoints/epoch_026.ckpt
+  pro_feat_dim: 640
+  hidden_dim: 640
+  use_film: True
+  condition_dropout_prob: 0.1
+  condition: True
+  flow_matching_type: "discrete"
+  adaptive: True
+
+rbpfm_module:
+  rnalm_name: RNAFM
+  rna_tokenizer_path: /data0/xiaozhenran/project/pretrain_modules/rnafm
+
+callbacks:
+  model_checkpoint:
+    monitor: "val/loss"
+    mode: "min"
+
+  early_stopping:
+    monitor: "val/loss"
+    mode: "min"
+    patience: 30
+
+optimized_metric: "val/loss"
