@@ -1,4 +1,4 @@
-name: rbp
+name: rnasafm
 channels:
   - https://repo.anaconda.com/pkgs/main
   - defaults
