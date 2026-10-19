@@ -40,7 +40,7 @@ conda activate rnasafm
 
 ## Data and Checkpoints
 
-Please download the [data](https://huggingface.co/datasets/thousanrance/RNA-SAFM-dataset/tree/main) and [checkpoint](https://huggingface.co/datasets/thousanrance/RNA-SAFM/tree/main) files from Hugging Face.
+Please download the [data](https://huggingface.co/datasets/thousanrance/RNA-SAFM-dataset) and [checkpoint](https://huggingface.co/datasets/thousanrance/RNA-SAFM) files from Hugging Face.
 
 ## How to generate
 
