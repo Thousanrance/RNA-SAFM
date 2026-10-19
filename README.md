@@ -2,7 +2,7 @@
 
 ## Description
 
-This is the code repository for the paper [RNA-SAFM](link for paper).
+This is the code repository for the paper [RNA-SAFM](https://openreview.net/forum?id=d8GDXPcoW8).
 
 ## Installation
 
@@ -40,7 +40,7 @@ conda activate rnasafm
 
 ## Data and Checkpoints
 
-Please download the data and checkpoint files from [Google Drive]().
+Please download the [data](https://huggingface.co/datasets/thousanrance/RNA-SAFM-dataset/tree/main) and [checkpoint](https://huggingface.co/datasets/thousanrance/RNA-SAFM/tree/main) files from Hugging Face.
 
 ## How to generate
 
@@ -54,5 +54,19 @@ Please use `./utils/construct_sample_records_for_selected_proteins/construct_sam
 ## How to train
 
 We use [Lightning-Hydra-Template](https://github.com/ashleve/lightning-hydra-template) to build and train our model. Please refer to it to run training experiments. All configs are provided in configs/.
+
+## Citation Information
+
+If you find this repository useful for your research, please consider citing our paper:
+```
+@inproceedings{
+  xiao2027rnasafm,
+  title={RNA-SAFM: Local Structure-Aware De novo Design of Protein-targeted RNA Binder},
+  author={Zhenran Xiao, Yichong Li, Gufeng Yu, Letian Chen, Jianyi Yang, Yang Yang},
+  booktitle={ACM KDD 2027 AI for Sciences Track},
+  year={2027},
+  url={https://openreview.net/forum?id=d8GDXPcoW8}
+}
+```
 
 
