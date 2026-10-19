@@ -2,7 +2,7 @@
 
 ## Description
 
-This is the code repository for the paper [RNA-SAFM](https://openreview.net/forum?id=d8GDXPcoW8).
+This is the code repository for the paper [RNA-SAFM](https://openreview.net/forum?id=DttsWpmAXw).
 
 ## Installation
 
@@ -65,7 +65,7 @@ If you find this repository useful for your research, please consider citing our
   author={Zhenran Xiao, Yichong Li, Gufeng Yu, Letian Chen, Jianyi Yang, Yang Yang},
   booktitle={ACM KDD 2027 AI for Sciences Track},
   year={2027},
-  url={https://openreview.net/forum?id=d8GDXPcoW8}
+  url={https://openreview.net/forum?id=DttsWpmAXw}
 }
 ```
 
