@@ -491,7 +491,7 @@ def main(argv: Iterable[str] | None = None) -> None:
    kmeans_output_dir.mkdir(parents=True, exist_ok=True)
 
    args.embedding_path = str(checkpoint_dir / "ntg_graph_embeddings.pt") if args.embedding_path is None else args.embedding_path
-   args.kmeans_path = str(kmeans_output_dir / f"ntg_struct_kmeans.pt") if args.kmeans_path is None else args.kmeans_path
+   args.kmeans_path = str(kmeans_output_dir / f"ntg_struct_kmeans.pkl") if args.kmeans_path is None else args.kmeans_path
    args.label_path = str(kmeans_output_dir / f"ntg_struct_token_labels.pt") if args.label_path is None else args.label_path
    args.output_path = str(kmeans_output_dir / "PRI30k_dataset_with_struct_token_labels.pt") if args.output_path is None else args.output_path
 
