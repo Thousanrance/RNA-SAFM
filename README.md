@@ -2,7 +2,7 @@
 
 ## Description
 
-This is the code repository for the paper [RNA-SAFM](https://openreview.net/forum?id=DttsWpmAXw).
+This is the code repository for the paper [RNA-SAFM](https://openreview.net/forum?id=DttsWpmAXw or https://doi.org/10.1145/3862868.3871621).
 
 ## Installation
 
