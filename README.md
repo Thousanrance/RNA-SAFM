@@ -63,7 +63,7 @@ If you find this repository useful for your research, please consider citing our
   xiao2027rnasafm,
   title={RNA-SAFM: Local Structure-Aware De novo Design of Protein-targeted RNA Binder},
   author={Zhenran Xiao, Yichong Li, Gufeng Yu, Letian Chen, Jianyi Yang, Yang Yang},
-  booktitle={ACM KDD 2027 AI for Sciences Track},
+  booktitle={Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD '27), August 01--05, 2027, San Jose, CA, USA},
   year={2027},
   url={https://doi.org/10.1145/3862868.3871621}
 }
